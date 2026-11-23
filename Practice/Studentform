@@ -1,0 +1,50 @@
+import SwiftUI
+
+struct RegistrationView: View {
+    @State private var name = ""
+    @State private var email = ""
+    @State private var password = ""
+    @State private var department = "CSE"
+    @State private var message = ""
+
+    let departments = ["CSE", "IT", "ECE", "EEE"]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Personal Details") {
+                    TextField("Full Name", text: $name)
+                    TextField("Email", text: $email)
+                }
+
+                Section("Account Details") {
+                    SecureField("Password", text: $password)
+                }
+
+                Section("Department") {
+                    Picker("Select Department", selection: $department) {
+                        ForEach(departments, id: \.self) { item in
+                            Text(item)
+                        }
+                    }
+                }
+
+                Section {
+                    Button("Register") {
+                        if name.isEmpty || email.isEmpty || password.isEmpty {
+                            message = "Please fill all fields"
+                        } else if !email.contains("@") {
+                            message = "Enter a valid email"
+                        } else {
+                            message = "Registration successful!"
+                        }
+                    }
+                    .disabled(name.isEmpty || email.isEmpty || password.isEmpty)
+
+                    Text(message)
+                }
+            }
+            .navigationTitle("Registration")
+        }
+    }
+}
