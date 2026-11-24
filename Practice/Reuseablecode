@@ -1,0 +1,21 @@
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Text("Kamalesh")
+                .font(.title)
+                .foregroundStyle(.blue)
+
+            Text("SwiftUI Developer")
+                .font(.subheadline)
+                .foregroundStyle(.gray)
+
+            Text("John")
+                .font(.title)
+                .foregroundStyle(.blue)
+
+            Text("iOS Developer")
+                .font(.subheadline)
+                .foregroundStyle(.gray)
+        }
+    }
+}
